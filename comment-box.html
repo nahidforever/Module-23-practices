@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comment Box</title>
+
+    <style>
+      .comment {
+        border: 2px solid blue;
+        background-color: lightcyan;
+        margin: 10px;
+        padding: 10px;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>My Awesome comment Box!! Write what in your mind!!</h1>
+
+    <section>
+      <h3>All Comments Here</h3>
+
+      <div id="comment-container">
+        <p class="comment">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed
+          voluptatibus id nam? Animi incidunt non unde impedit pariatur, eius
+          labore fugiat, officiis rem, debitis dolorum placeat. Quia quidem
+          possimus sint!
+        </p>
+        <p class="comment">
+          Sunt cumque sapiente, enim quos rerum fuga voluptate, in at,
+          voluptatum accusamus eos libero tenetur inventore. Repellat molestiae
+          minus consequuntur iure deserunt! Ducimus cumque odio molestiae quod
+          similique eligendi excepturi.
+        </p>
+        <p class="comment">
+          Reprehenderit at molestias dolores officia aliquam cumque non
+          perspiciatis ea magnam, rerum dolorum itaque perferendis ipsam quia
+          omnis vero repellendus quaerat quasi eligendi. Aliquam recusandae
+          ipsa, quibusdam doloribus molestias obcaecati.
+        </p>
+        <p class="comment">
+          Excepturi beatae error natus odio libero iure voluptatem officiis,
+          officia commodi quisquam labore voluptates doloremque atque,
+          aspernatur, exercitationem nemo. Officia, doloribus! Beatae soluta
+          odio magni perspiciatis eos impedit. Assumenda, architecto!
+        </p>
+      </div>
+
+      <textarea
+        id="comment-text-box"
+        name=""
+        id=""
+        cols="50"
+        rows="10"
+      ></textarea>
+      <br /><br />
+      <button id="btn-post-comment">Post Comment</button>
+
+      <script></script>
+    </section>
+
+    <script>
+      // step-1: Set an Event handler to the button
+
+      document
+        .getElementById("btn-post-comment")
+        .addEventListener("click", function () {
+          //   step 2: get the text written in the comment text area
+          const commentTextBox = document.getElementById("comment-text-box");
+          const newComment = commentTextBox.value;
+
+          console.log(newComment);
+
+          //   step 3: get the parent node where you publish Comment
+
+          const commentContainer = document.getElementById("comment-container");
+
+          //   step 4: create a comment para and save the inner text
+
+          const commentEle = document.createElement("p");
+          commentEle.classList.add("comment");
+          commentEle.innerText = newComment;
+
+          //   step 5: append the new element to the parent node
+
+          commentContainer.appendChild(commentEle);
+
+          //   step 6: clean the text area
+
+          commentTextBox.value = "";
+        });
+    </script>
+  </body>
+</html>
